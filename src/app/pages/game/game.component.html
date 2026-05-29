@@ -1,0 +1,37 @@
+
+<mat-toolbar>
+  <span>Bienvenido a mi Wordle</span>
+</mat-toolbar>
+
+<div class="game">
+   @for (row of board(); track $index; let rowIndex = $index) {
+        <div class="row">
+          @for (cell of row; track $index) {
+            <div class="tile" [ngClass]="cell.result.toLowerCase()">
+              @if (rowIndex === currentRow()) {
+                {{ currentGuess()[$index] || '' }}
+              } @else {
+                {{ cell.letter }}
+              }
+            </div>
+          }
+        </div>
+    } 
+</div>
+
+
+@if(gameStatus() === 'WIN'){
+    <div class="message">¡Felicidades! Has ganado.</div>
+    } @else if(gameStatus() === 'LOSE') {
+    <div class="message">¡Lo siento! La palabra era: {{ secretWord() }}</div>
+}
+
+<div class="keyboard">
+  @for (row of keyboard; track $index) {
+    <div class="keyboard-row">
+      @for (key of row; track $index) {
+        <button class="key"  [ngClass]= "letterResults()[key]?.toLowerCase()"(click)="onKeyClick(key)">{{ key }}</button>
+      }
+    </div>
+  }
+</div>

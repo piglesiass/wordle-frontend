@@ -1,0 +1,15 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <mat-form-field>
+        <mat-label>Usuario</mat-label>
+        <input matInput formControlName="username">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="password">
+    </mat-form-field>
+    <section>
+        <button matButton="filled" type="submit">Iniciar sesión</button>
+    </section>
+
+    <a routerLink="/register">¿No tienes cuenta? Regístrate aquí</a>
+</form>
